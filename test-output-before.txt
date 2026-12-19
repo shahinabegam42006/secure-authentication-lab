@@ -1,0 +1,433 @@
+
+> vidyanta-auth-lab@1.0.0 test
+> node --test --test-reporter=spec test/baseline.test.js test/security.test.js test/my-tests.test.js
+
+✔ B1 register, log in and see your own account (79.282222ms)
+✔ B2 a wrong password is refused with 401 (30.66631ms)
+✔ B3 /api/me without a session is refused with 401 (8.81166ms)
+✔ B4 POST /api/logout answers with a 2xx status (55.283203ms)
+✔ example: a made-up session cookie is refused (71.803578ms)
+✔ valid login: the same email in capitals (ASHA.RAO@EXAMPLE.COM) logs in to the same account (0.221443ms) # TODO
+✔ brute force: locking one account does not lock a different account (0.070381ms) # TODO
+✔ brute force: the failure count starts again after the lock ends (0.059096ms) # TODO
+✔ invalid session: a session cookie with one character changed is refused (0.052377ms) # TODO
+✔ invalid session: logging in again after logout gives a new session ID (0.076768ms) # TODO
+✖ S01 passwords are not stored as plain text or a fast unsalted hash (62.412893ms)
+✖ S02 two accounts with the same password get different stored values (salt) (17.435794ms)
+✖ S03 register refuses a missing, non-text, badly formed or overlong email (23.179986ms)
+✖ S04 register enforces the password rules: text, 12 to 128 characters, not a common password (18.688151ms)
+✖ S05 login refuses an email or password that is not text with 400 (46.285316ms)
+✖ S06 an unknown email and a wrong password get the same 401 answer (26.04186ms)
+✖ S07 five failed logins lock the account for 15 minutes, even for the right password (25.913708ms)
+✖ S08 unknown emails are limited exactly like real accounts (50.106538ms)
+✖ S09 twenty failed logins from one IP address block that address for 15 minutes (49.214604ms)
+✖ S10 the session cookie is HttpOnly, Secure, SameSite and Path=/ (7.563624ms)
+✖ S11 session IDs are long, random and unique (6.637486ms)
+✖ S12 logging in always starts a new session ID (no session fixation) (8.533882ms)
+✖ S13 logout is POST only and ends the session on the server (15.141687ms)
+✖ S14 a session ends after 30 minutes without use (15.607087ms)
+✖ S15 a session ends 8 hours after login, even if it is used (36.239765ms)
+✖ S16 /api/me returns only id, email, name and createdAt (9.856067ms)
+✖ S17 login and /api/me answers are never cached (Cache-Control: no-store) (7.718092ms)
+✖ S18 login and register accept only JSON bodies (415 for forms) (5.811406ms)
+✖ S19 request bodies over 10 KB are refused with 413 (11.763957ms)
+✖ S20 broken JSON gets 400 without a stack trace (4.930909ms)
+✖ S21 passwords never appear in the logs (9.794545ms)
+✖ S22 login_success, login_failure and login_blocked are logged with time, email and IP (21.179931ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 5
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 5
+ℹ duration_ms 1072.586019
+
+✖ failing tests:
+
+test at test/security.test.js:15:1
+✖ S01 passwords are not stored as plain text or a fast unsalted hash (62.412893ms)
+  AssertionError [ERR_ASSERTION]: the password is stored as a plain sha256 hash
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:25:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:30:1
+✖ S02 two accounts with the same password get different stored values (salt) (17.435794ms)
+  AssertionError [ERR_ASSERTION]: same password, same stored value: add a random salt for each account
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:40:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"passwordHash":"762b1e677db7c2d8d0161b6ce5741e459b3da66ec37aa1ab9249602024a2c1d8"}',
+    expected: '{"passwordHash":"762b1e677db7c2d8d0161b6ce5741e459b3da66ec37aa1ab9249602024a2c1d8"}',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:43:1
+✖ S03 register refuses a missing, non-text, badly formed or overlong email (23.179986ms)
+  AssertionError [ERR_ASSERTION]: email 42 should get 400, got 201
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:48:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:52:1
+✖ S04 register enforces the password rules: text, 12 to 128 characters, not a common password (18.688151ms)
+  AssertionError [ERR_ASSERTION]: password "Short-pw-10"... should get 400, got 201
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:68:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:72:1
+✖ S05 login refuses an email or password that is not text with 400 (46.285316ms)
+  AssertionError [ERR_ASSERTION]: {"email":{"$ne":null},"password":"anything-at-all"} should get 400, got 401
+  
+  401 !== 400
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:82:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:86:1
+✖ S06 an unknown email and a wrong password get the same 401 answer (26.04186ms)
+  AssertionError [ERR_ASSERTION]: the two answers differ, so attackers can tell which emails have accounts
+  + actual - expected
+  
+  + '{"error":"No account found with that email."}'
+  - '{"error":"Wrong password. Please try again."}'
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"error":"No account found with that email."}',
+    expected: '{"error":"Wrong password. Please try again."}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:96:1
+✖ S07 five failed logins lock the account for 15 minutes, even for the right password (25.913708ms)
+  AssertionError [ERR_ASSERTION]: the 6th attempt (right password) should get 429 Too Many Requests
+  
+  200 !== 429
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:104:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:111:1
+✖ S08 unknown emails are limited exactly like real accounts (50.106538ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      401,
+      401,
+      401,
+      401,
+      401,
+  +   401
+  -   429
+    ]
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:121:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 401, 401, 401, 401, 401, 401 ],
+    expected: [ 401, 401, 401, 401, 401, 429 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:125:1
+✖ S09 twenty failed logins from one IP address block that address for 15 minutes (49.214604ms)
+  AssertionError [ERR_ASSERTION]: the 21st failed login from the same IP should get 429
+  
+  401 !== 429
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:132:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:138:1
+✖ S10 the session cookie is HttpOnly, Secure, SameSite and Path=/ (7.563624ms)
+  AssertionError [ERR_ASSERTION]: HttpOnly missing: sid=x5c87taytm; Path=/
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:144:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:150:1
+✖ S11 session IDs are long, random and unique (6.637486ms)
+  AssertionError [ERR_ASSERTION]: session ID too short: bhc1kxctch7
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:156:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:166:1
+✖ S12 logging in always starts a new session ID (no session fixation) (8.533882ms)
+  AssertionError [ERR_ASSERTION]: the server kept the session ID that the browser sent
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:178:1
+✖ S13 logout is POST only and ends the session on the server (15.141687ms)
+  AssertionError [ERR_ASSERTION]: the old session cookie still works after logout
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:187:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:190:1
+✖ S14 a session ends after 30 minutes without use (15.607087ms)
+  AssertionError [ERR_ASSERTION]: the session still works after 31 idle minutes
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:200:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:203:1
+✖ S15 a session ends 8 hours after login, even if it is used (36.239765ms)
+  AssertionError [ERR_ASSERTION]: the session still works more than 8 hours after login
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:213:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:216:1
+✖ S16 /api/me returns only id, email, name and createdAt (9.856067ms)
+  AssertionError [ERR_ASSERTION]: /api/me also sends: passwordHash
+  + actual - expected
+  
+  + [
+  +   'passwordHash'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:223:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'passwordHash' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:226:1
+✖ S17 login and /api/me answers are never cached (Cache-Control: no-store) (7.718092ms)
+  AssertionError [ERR_ASSERTION]: login answer has no Cache-Control: no-store
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:230:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /no-store/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:235:1
+✖ S18 login and register accept only JSON bodies (415 for forms) (5.811406ms)
+  AssertionError [ERR_ASSERTION]: a form post to /api/register should get 415, got 201
+  
+  201 !== 415
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:240:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 415,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:245:1
+✖ S19 request bodies over 10 KB are refused with 413 (11.763957ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 413
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:248:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:251:1
+✖ S20 broken JSON gets 400 without a stack trace (4.930909ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:256:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:260:1
+✖ S21 passwords never appear in the logs (9.794545ms)
+  AssertionError [ERR_ASSERTION]: the real password is in the logs
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:266:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security.test.js:270:1
+✖ S22 login_success, login_failure and login_blocked are logged with time, email and IP (21.179931ms)
+  AssertionError [ERR_ASSERTION]: no log entry with event "login_success"
+      at TestContext.<anonymous> (/home/claude/work/edvyro-cyber-security-task-2/auth-lab/test/security.test.js:277:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
