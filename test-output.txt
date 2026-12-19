@@ -1,0 +1,55 @@
+
+> vidyanta-auth-lab@1.0.0 test
+> node --test --test-reporter=spec test/baseline.test.js test/security.test.js test/my-tests.test.js
+
+✔ B1 register, log in and see your own account (204.55922ms)
+✔ B2 a wrong password is refused with 401 (167.465527ms)
+✔ B3 /api/me without a session is refused with 401 (52.75814ms)
+✔ B4 POST /api/logout answers with a 2xx status (144.976003ms)
+✔ example: a made-up session cookie is refused (156.829037ms)
+✔ valid login: the same email in capitals (ASHA.RAO@EXAMPLE.COM) logs in to the same account (183.590292ms)
+✔ valid login: registering the same email in capitals is refused as a duplicate (107.707467ms)
+✔ brute force: locking one account does not lock a different account (352.451351ms)
+✔ brute force: the failure count starts again after the lock ends (363.861951ms)
+✔ brute force: attempts sent at the same moment cannot get more than 5 guesses (293.979026ms)
+✔ brute force: a successful login clears that account's failure count (418.783157ms)
+✔ brute force: the 429 answer has no hint about whether the account exists (457.697624ms)
+✔ invalid session: a session cookie with one character changed is refused (130.843215ms)
+✔ invalid session: logging in again after logout gives a new session ID (165.723259ms)
+✔ invalid session: a badly encoded cookie value does not crash the server (17.734296ms)
+✔ invalid session: logging in again replaces the old session (179.179164ms)
+✔ invalid session: logout with no session is harmless and clears the cookie (18.06379ms)
+✔ errors: a damaged stored hash is a normal failed login, with no internals shown (105.959206ms)
+✔ logging: logs never hold session IDs (121.806104ms)
+✔ methods: GET /api/logout is refused with 405 and Allow: POST (12.452755ms)
+✔ validation: names that are not text or are too long are refused (39.881169ms)
+✔ S01 passwords are not stored as plain text or a fast unsalted hash (146.664819ms)
+✔ S02 two accounts with the same password get different stored values (salt) (188.609907ms)
+✔ S03 register refuses a missing, non-text, badly formed or overlong email (82.395914ms)
+✔ S04 register enforces the password rules: text, 12 to 128 characters, not a common password (136.748035ms)
+✔ S05 login refuses an email or password that is not text with 400 (100.554656ms)
+✔ S06 an unknown email and a wrong password get the same 401 answer (152.703313ms)
+✔ S07 five failed logins lock the account for 15 minutes, even for the right password (309.512871ms)
+✔ S08 unknown emails are limited exactly like real accounts (450.580149ms)
+✔ S09 twenty failed logins from one IP address block that address for 15 minutes (816.793011ms)
+✔ S10 the session cookie is HttpOnly, Secure, SameSite and Path=/ (117.316488ms)
+✔ S11 session IDs are long, random and unique (1019.750698ms)
+✔ S12 logging in always starts a new session ID (no session fixation) (119.309633ms)
+✔ S13 logout is POST only and ends the session on the server (131.09841ms)
+✔ S14 a session ends after 30 minutes without use (136.766836ms)
+✔ S15 a session ends 8 hours after login, even if it is used (231.313975ms)
+✔ S16 /api/me returns only id, email, name and createdAt (142.735902ms)
+✔ S17 login and /api/me answers are never cached (Cache-Control: no-store) (138.225248ms)
+✔ S18 login and register accept only JSON bodies (415 for forms) (15.132172ms)
+✔ S19 request bodies over 10 KB are refused with 413 (29.184288ms)
+✔ S20 broken JSON gets 400 without a stack trace (40.568411ms)
+✔ S21 passwords never appear in the logs (283.410846ms)
+✔ S22 login_success, login_failure and login_blocked are logged with time, email and IP (323.471676ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9189.422617
