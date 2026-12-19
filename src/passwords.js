@@ -9,7 +9,8 @@ const { promisify } = require('node:util');
 
 const scrypt = promisify(crypto.scrypt);
 
-const PARAMS = { N: 16384, r: 8, p: 1 }; // OWASP-accepted minimum is N=2^17 for real systems; see SECURITY-NOTE.md
+// The lab's quick setting. A real service should use stronger settings: check the current OWASP Password Storage Cheat Sheet.
+const PARAMS = { N: 16384, r: 8, p: 1 };
 const SALT_BYTES = 16; // a fresh random salt for every password
 const KEY_BYTES = 64;
 
